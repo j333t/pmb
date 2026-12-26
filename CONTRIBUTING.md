@@ -140,7 +140,7 @@ If approved:
       change that lands only in the prose docs is how the two drift apart
 - [ ] Added examples if introducing new features
 - [ ] Updated CHANGELOG.md
-- [ ] Ran `python tools/embed-prompts.py --check` if you touched `prompts/`
+- [ ] Ran `python tools/embed-prompts.py --check` if you touched `prompts/` or `skills/`
 - [ ] Spell-checked and proofread
 
 ### If you edit anything in `prompts/`
@@ -150,7 +150,7 @@ also embedded in `index.html`. Editing the `.txt` file alone leaves the site
 serving the old text.
 
 ```sh
-python tools/embed-prompts.py           # re-embed from prompts/
+python tools/embed-prompts.py           # update the copies
 python tools/embed-prompts.py --check   # report drift, exit 1 if any
 ```
 
