@@ -1,0 +1,11 @@
+{
+  "name": "plusminusbang",
+  "displayName": "PlusMinusBang (PMB)",
+  "version": "1.3.0",
+  "description": "Write down reasoning, decisions and hard-won experience in plain text. One symbol at the start of a line says what kind of thought it is: + for, - against, ! caution, * fixed condition, ? unknown, ~ unsure.",
+  "author": { "name": "Jeet Shah" },
+  "homepage": "https://plusminusbang.com",
+  "repository": "https://github.com/j333t/pmb",
+  "license": "CC0-1.0",
+  "keywords": ["pmb", "reasoning", "decisions", "notes", "notation", "plain-text"]
+}

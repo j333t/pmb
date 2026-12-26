@@ -3,6 +3,17 @@
 A drop-in skill that teaches an AI agent to read, write, and convert
 PlusMinusBang. Public domain — copy it anywhere.
 
+## Claude Code plugin
+
+In Claude Code, type:
+
+```
+/plugin install plusminusbang --marketplace j333t/pmb
+```
+
+Then type `/pmb`, or say "pmb this". If you already have the skill from one of the
+ways below, remove it first, or you'll have two copies.
+
 ## Any agent
 
 ```sh
@@ -30,6 +41,14 @@ curl -o .claude/skills/pmb/SKILL.md https://plusminusbang.com/skills/pmb/SKILL.m
 Then say "pmb this", or just ask for a decision — the skill triggers on its own.
 
 ## Updating
+
+If you installed the plugin, turn on auto-update once: in Claude Code, type
+`/plugin`, open **Marketplaces**, select `pmb`, and turn on auto-update. To update
+by hand instead, run this in your shell:
+
+```sh
+claude plugin update plusminusbang@pmb
+```
 
 If you installed with `npx skills add`:
 

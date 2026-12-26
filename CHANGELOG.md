@@ -37,6 +37,7 @@ PMB can now be written as a bulleted list. Symbols unchanged.
   same words in `pmb.md`, the skill, the prompts and the Internet-Draft. ` ! ` is
   a caution; earlier wording made it sound like "something that might change".
 - An example of capturing experience, in [examples/](examples/README.md#capturing-experience).
+- **A Claude Code plugin,** `plusminusbang`, which can update itself.
 - How to update the skill, in [skills/](skills/README.md#updating).
 
 ### Fixed

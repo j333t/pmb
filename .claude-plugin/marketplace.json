@@ -1,0 +1,8 @@
+{
+  "name": "pmb",
+  "owner": { "name": "Jeet Shah" },
+  "description": "PlusMinusBang (PMB): structured reasoning in plain text.",
+  "plugins": [
+    { "name": "plusminusbang", "source": "./" }
+  ]
+}
