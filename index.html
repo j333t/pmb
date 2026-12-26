@@ -899,6 +899,26 @@
         margin-bottom: 0;
         }
 
+        .take-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem var(--space-sm);
+        flex-wrap: wrap;
+        padding-top: 0.6rem;
+        }
+
+        .take-cmd {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: 0.875rem;
+        }
+
+        .take-cmd code {
+        white-space: nowrap;
+        }
+
         .chip-row {
         display: flex;
         gap: 0.5rem;
@@ -928,28 +948,6 @@
 
         .chip:disabled {
         cursor: default;
-        }
-
-        .cmd {
-        display: flex;
-        align-items: center;
-        gap: var(--space-sm);
-        background: var(--code-bg);
-        border: 1px solid var(--border);
-        border-radius: 6px;
-        padding: 0.6rem 0.6rem 0.6rem 0.9rem;
-        font-family: 'Source Code Pro', monospace;
-        font-size: 0.9375rem;
-        overflow-x: auto;
-        }
-
-        .cmd code {
-        white-space: nowrap;
-        }
-
-        .cmd .chip {
-        margin-left: auto;
-        flex: none;
         }
 
         .take-note {
@@ -1173,12 +1171,25 @@
 
     <section id="use">
         <div class="container">
-            <h2>Take PlusMinusBang with you</h2>
-            <p class="section-subtle">Public domain. Nothing to sign up for.</p>
+            <h2>Use it with your AI</h2>
 
             <div class="take-card">
-                <h3>Teach any AI</h3>
-                <p>Copy one, paste it at the top of any chat. The converter turns a messy dump of thinking into PlusMinusBang — start there.</p>
+                <h3>Install it once, then say "pmb this"</h3>
+                <div class="take-row">
+                    <span>Claude plugin</span>
+                    <a class="chip" href="https://claude.ai/customize/plugins/id/39c53ebb-c370-4c18-998a-4174126615a4%40anthropic-plugin-directory" target="_blank" rel="noopener">Add to Claude</a>
+                </div>
+                <div class="take-row">
+                    <span>Codex, Gemini CLI, Cursor, Copilot</span>
+                    <span class="take-cmd">
+                        <code>npx skills add j333t/pmb</code>
+                        <button class="chip" onclick="copyText('npx skills add j333t/pmb', event)">Copy</button>
+                    </span>
+                </div>
+            </div>
+
+            <div class="take-card">
+                <h3>Or paste a prompt into any chat</h3>
                 <div class="chip-row">
                     <button class="chip" onclick="copyEmbedded('prompt-converter', event)">Convert my thinking</button>
                     <button class="chip" onclick="copyEmbedded('prompt-writer', event)">Write in PMB</button>
@@ -1186,32 +1197,7 @@
                 </div>
             </div>
 
-            <div class="take-card">
-                <h3>Add it to Claude</h3>
-                <p>Listed in Anthropic's plugin directory. Add it once, then say "pmb this". Updates arrive by themselves.</p>
-                <div class="chip-row">
-                    <a class="chip" href="https://claude.ai/customize/plugins/id/39c53ebb-c370-4c18-998a-4174126615a4%40anthropic-plugin-directory" target="_blank" rel="noopener">Open in Claude</a>
-                </div>
-                <p class="take-note">Or in Claude Code: <code>/plugin install plusminusbang --marketplace j333t/pmb</code></p>
-            </div>
-
-            <div class="take-card">
-                <h3>Add it to other AI tools</h3>
-                <div class="cmd">
-                    <code>npx skills add j333t/pmb</code>
-                    <button class="chip" onclick="copyText('npx skills add j333t/pmb', event)">Copy</button>
-                </div>
-                <p class="take-note">For Codex, Gemini CLI, Cursor, Copilot, Windsurf and more. In the ChatGPT or Gemini app, use the prompts above.</p>
-            </div>
-
-            <div class="take-card">
-                <h3>The whole spec, one file</h3>
-                <div class="cmd">
-                    <code>plusminusbang.com/pmb.md</code>
-                    <button class="chip" onclick="copyText('https://plusminusbang.com/pmb.md', event)">Copy link</button>
-                </div>
-                <p class="take-note">About 2,400 tokens. Hand the link to any model, or <a href="pmb.md">read it yourself</a>.</p>
-            </div>
+            <p class="take-note">Free, public domain. <a href="pmb.md">Read the full spec</a>.</p>
         </div>
     </section>
 
