@@ -60,7 +60,8 @@ If you installed by hand, run the same `curl` command again.
 
 ## Claude.ai
 
-Settings → Capabilities → Skills → upload `SKILL.md`.
+[Add the plugin from Anthropic's directory](https://claude.ai/customize/plugins/id/39c53ebb-c370-4c18-998a-4174126615a4%40anthropic-plugin-directory). New versions arrive by
+themselves.
 
 ## Anything else
 

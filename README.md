@@ -119,10 +119,12 @@ AI does the first pass and hands the notation back to you already filled in.
 - **[prompts/](prompts/)** — three drop-in prompts:
   [read](prompts/reader.txt) PMB, [write](prompts/writer.txt) it,
   or [convert](prompts/converter.txt) a messy dump of thinking into it.
-- **Claude Code plugin** — `/plugin install plusminusbang --marketplace j333t/pmb`,
+- **[Claude plugin](https://claude.ai/customize/plugins/id/39c53ebb-c370-4c18-998a-4174126615a4%40anthropic-plugin-directory)** — listed in Anthropic's
+  directory. Add it to your claude.ai account, then say "pmb this".
+- **Claude Code** — `/plugin install plusminusbang --marketplace j333t/pmb`,
   then type `/pmb` or say "pmb this". [Turn on auto-update](skills/README.md#updating)
   and new versions arrive by themselves.
-- **[skills/pmb/](skills/pmb/)** — an agent skill for Claude and compatible tools.
+- **[skills/pmb/](skills/pmb/)** — an agent skill for Codex, Gemini CLI, Cursor, Copilot and others.
   `npx skills add j333t/pmb`, then say "pmb this".
   To get the latest version later: `npx skills update pmb`.
 - **[llms.txt](llms.txt)** — machine-readable index of all of the above.

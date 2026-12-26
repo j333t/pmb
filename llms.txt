@@ -24,6 +24,7 @@
 - [examples/](https://plusminusbang.com/examples/): Worked examples across situations
 - [DECISIONS.md](https://plusminusbang.com/DECISIONS.md): Why each symbol means what it does, and what each choice cost
 - [AUTOLOGY.md](https://plusminusbang.com/AUTOLOGY.md): Every symbol argued in the notation itself
+- [Claude plugin](https://claude.ai/customize/plugins/id/39c53ebb-c370-4c18-998a-4174126615a4%40anthropic-plugin-directory): PMB in Anthropic's plugin directory
 - [skills/pmb/SKILL.md](https://plusminusbang.com/skills/pmb/SKILL.md): Drop-in agent skill (Claude and compatible). Install: `npx skills add j333t/pmb`
 - [RFC/draft-shah-plusminusbang-00.md](https://plusminusbang.com/RFC/draft-shah-plusminusbang-00.md): Internet-Draft. ABNF grammar, parsing algorithm, test vectors — read this only if you are writing a parser
 - [CHANGELOG.md](https://plusminusbang.com/CHANGELOG.md): What changed in each version
