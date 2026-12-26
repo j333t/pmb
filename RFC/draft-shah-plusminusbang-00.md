@@ -240,18 +240,19 @@ symbols and MUST NOT redefine these.
 
 | Symbol | Name | Role |
 |---|---|---|
-| ` + ` | Pro | Supports. Benefit, advantage, evidence for. |
-| ` - ` | Con | Opposes. Drawback, risk, evidence against. |
-| ` ! ` | Attention | Worth keeping in view. Can still give way. |
-| ` * ` | Hard | Cannot give way. Rules, laws, contract terms, physical limits. |
-| ` ? ` | Question | A genuine unknown that needs resolving. |
-| ` ~ ` | Flux | Unvalidated. Uncertainty not yet resolvable into ` + `, ` - `, or ` ! `. |
-| (none) | Neutral | Fact, context, observation. No valence. |
+| ` + ` | Pro | A point in favour. |
+| ` - ` | Con | A point against. |
+| ` ! ` | Attention | A caution. Something to be careful about: a risk, a deadline, an assumption that could be wrong. |
+| ` * ` | Hard | A fixed condition. Nobody in the discussion can change it: a law, a signed contract, a physical limit. |
+| ` ? ` | Question | Something you don't know and need to find out. |
+| ` ~ ` | Flux | A doubt or a hunch you can't confirm or explain yet. |
+| (none) | Neutral | A plain fact or context. Neither for nor against. |
 
-The distinction between ` ! ` and ` * ` is whether the thing can give way. A
-deadline that could be renegotiated, a budget that could be stretched, or a risk
-that could be mitigated is ` ! `. A regulation, a signed clause, or a physical
-limit is ` * `. The test is whether arguing could change it.
+A con counts against the option under discussion. A caution does not; it warns
+the reader about something. The test between ` ! ` and ` * ` is whether anyone in
+the discussion can change it. A regulation, a signed clause, or a physical limit
+is ` * `. A deadline or budget that could be renegotiated is ` ! `. An author who
+is unsure should use ` ! `.
 
 ` * ` differs from the other symbols in two syntactic respects: it does not
 repeat and it takes no weight ({{tokens}}). A hard condition either holds or it
@@ -670,7 +671,7 @@ additional constraints:
 - Prefer a weight to a run of repeats when precision matters, and never emit
   both.
 - Do not mix tabs and spaces ({{indentation}}).
-- Reserve ` * ` for conditions that genuinely cannot give way. ` * ` is worth
+- Reserve ` * ` for conditions that nobody in the discussion can change. ` * ` is worth
   scanning for only if it is rare.
 
 # Interoperability with Markdown and Other Carriers {#carriers}
@@ -680,8 +681,9 @@ line as interchangeable bullet markers and renders all three identically, which
 destroys the distinction PMB depends on. ` ! ` is significant in image syntax,
 and ` ** ` delimits emphasis.
 
-Therefore, in any context where Markdown will be rendered, PMB MUST be placed
-inside a fenced code block whose info string is `pmb`:
+Therefore, in any context where Markdown will be rendered, PMB SHOULD be placed
+inside a fenced code block whose info string is `pmb`, or written in the
+bulleted form with backslashes ({{bulleted}}). The fenced form is:
 
 ~~~~
 ```pmb
@@ -703,6 +705,45 @@ PMB inside another structured format inherits that format's escaping rules,
 which PMB itself does not provide ({{no-escape}}). In YAML, a PMB document is a
 literal block scalar; in JSON, a string with escaped line breaks; in HTML, the
 content of a `pre` element with its characters escaped.
+
+## Bulleted Form {#bulleted}
+
+PMB MAY be written as a Markdown bulleted list. Each line that would start a
+node is preceded by a bullet and at least one space or tab. The bullet is ` - `
+or ` * `, and is the same throughout the document:
+
+~~~
+- \+ Halves setup time
+- \- Costs more to run
+  - ! Price goes up in April
+- We have 12 people
+~~~
+
+A backslash MAY precede the symbol token. It is a Markdown escape, not a part of
+PMB: it makes a Markdown renderer display the symbol instead of reading it as a
+second bullet. A generator whose output will be rendered as Markdown MUST write
+it before ` + `, ` - `, and ` * `. Without the backslash, `- - text` is suitable
+only for text that is read unrendered.
+
+A consumer that reads PMB from outside a fenced block tagged `pmb` MUST convert
+the bulleted form as follows, before applying {{parsing}}:
+
+1. Consider the lines that match `marked-line` ({{grammar}}). The document is
+   bulleted if every such line has the symbol token ` - `, or every such line has
+   the symbol token ` * `, and the text of at least one of them, after removing
+   one leading backslash if present, itself matches `marked-line` with an empty
+   indent.
+2. If the document is not bulleted, leave it unchanged.
+3. Otherwise, in every line considered in step 1, remove the bullet and the
+   spaces or tabs that follow it, keeping the indent. If what remains begins with
+   a backslash followed by a symbol token and a space or tab, remove the
+   backslash.
+
+The test covers the whole document because a neutral line in bulleted form,
+such as `- We have 12 people`, cannot be told from a con on its own.
+
+The content of a fenced block tagged `pmb` is never converted. A consumer that
+reproduces the original document SHOULD retain the original lines.
 
 ## The Absence of an Escape Mechanism {#no-escape}
 
@@ -824,8 +865,8 @@ Open the second location? [2026-03-04]
 Decision: hold three months, look for something smaller.
 ~~~
 
-` ! ` marks what deserves attention and could still move: the runway, the hours,
-the landlord. ` * ` marks what will not move whatever anyone decides. The line
+` ! ` marks the cautions: the runway, the hours, the landlord. ` * ` marks the
+fixed conditions: the lease and the licence. The line
 beginning `which at current burn` is a continuation of the ` !! ` line above it
 and does not create a node. The `[EXP: ...]` line is a neutral child of the ` ? `
 line above it, and its tag is part of its text.
@@ -922,6 +963,44 @@ written visibly because the distinction is the point.
   the result is deterministic and local, but it is not what an editor drawing
   a tab as four columns would suggest. Do not mix units.
 
+The following documents are read from outside a fenced block, so the conversion
+in {{bulleted}} applies.
+
+~~~
+- - a
+- b
+~~~
+
+: A con with text `a`, and a neutral node `b`.
+
+~~~
+- \+ a
+  - \- b
+~~~
+
+: `+ a` with one child, `- b`.
+
+~~~
+- a
+- b
+~~~
+
+: Two cons. No line has a second symbol, so the document is not bulleted.
+
+~~~
++ a
+- ? b
+~~~
+
+: A pro with text `a`, and a con with text `? b`. The marked lines do not share
+  one bullet, so the document is not bulleted.
+
+~~~
+-- a
+~~~
+
+: A con with intensity 2.
+
 # Reference Regular Expression
 
 This appendix is informative. The following expression, in a dialect supporting
@@ -997,6 +1076,12 @@ Questions the prose documents did not address:
     text is not modified.
 12. That PMB has no escape mechanism, and that this is deliberate rather than
     an omission ({{no-escape}}).
+
+Added in {{PMB}} v1.3.0:
+
+13. Whether PMB may be written as a Markdown bulleted list. Settled as yes, with
+    a conversion applied before parsing, so the grammar is unchanged
+    ({{bulleted}}).
 
 # Acknowledgements
 {:numbered="false"}

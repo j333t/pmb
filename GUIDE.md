@@ -31,7 +31,7 @@ Use it whenever and wherever you need to remember your reasons for later or for 
 Don't try to use all seven symbols at once. Start with:
 - ` + ` for things that support your decision
 - ` - ` for things that oppose it
-- ` ! ` for things to keep in view
+- ` ! ` for things to be careful about
 
 Add the others (` ? * ~ `) only when you actually need them.
 
@@ -101,7 +101,7 @@ This also helps you rank which of your reasons carry more weight.
 
 ### When to Use ` ? ` (Question)
 
-Use ` ? ` for genuine unknowns that need research:
+Use ` ? ` for things you don't know and need to find out:
 
 ```pmb
 - Integration might be complex
@@ -116,7 +116,7 @@ Use ` ? ` for genuine unknowns that need research:
 
 ### When to Use ` * ` (Hard condition)
 
-Use ` * ` for what cannot give way, whatever anyone decides:
+Use ` * ` for fixed conditions that nobody in the discussion can change:
 
 ```pmb
 * Section 4.2 of the ToS prohibits commercial redistribution
@@ -177,7 +177,7 @@ usually the honest position.
 
 ### When to Use ` ~ ` (Flux)
 
-Use ` ~ ` for unvalidated uncertainty:
+Use ` ~ ` for a doubt or a hunch you can't confirm or explain yet:
 
 ```pmb
 ~ Not sure if the team is fully on board with this direction
@@ -421,7 +421,7 @@ Patterns noticed
 
 - Be specific so others can follow your reasoning
 - Date all updates to show evolution
-- Use ` ! ` for what others must keep in view, ` * ` for what they cannot move
+- Use ` ! ` for what others must be careful about, ` * ` for what nobody can change
 - Link to relevant docs/data
 
 ### For Daily Notes

@@ -3,8 +3,8 @@
 Real shapes of PMB across different situations. None of these are tidy — that's
 the point. Notice how often the useful line is the one admitting something.
 
-Watch the difference between ` ! ` and ` * `. ` ! ` is worth your attention but
-could still move. ` * ` will not move whatever anyone decides.
+Watch the difference between ` ! ` and ` * `. ` ! ` is a caution: something to
+be careful about. ` * ` is a fixed condition: nobody can change it.
 
 Syntax: [pmb.md](../pmb.md) · Guidance: [GUIDE.md](../GUIDE.md)
 
@@ -173,6 +173,28 @@ SOP: onboarding a new client [2026-04-01]
 
 Numbered steps carry the procedure. ` * ` carries what you are not allowed to
 change. ` ! ` carries what people keep getting wrong.
+
+---
+
+## Capturing experience
+
+What you know from having done it, written so someone else can use it. Say at the
+top when it applies and when it doesn't, so nobody uses it in the wrong place.
+
+```pmb
+What I know about fixed-price projects [2026-12-26]
+Use when: new client, fixed price
+Doesn't apply: hourly work
++ Clients say yes faster when there is one number
+- I lose money when the scope is loose
+  ! It was never the big changes. It was twenty small ones.
+  + A written "not included" list stopped most of it
+* Signed scope can't change without both sides agreeing
+~ Might not hold for clients I've known for years
+[EXP] Write what's not included before writing the price
+```
+
+`Use when:` and `Doesn't apply:` are plain lines, not new symbols.
 
 ---
 

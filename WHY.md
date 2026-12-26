@@ -53,8 +53,8 @@ Traditional lists can't capture this complexity without becoming unwieldy.
 PMB uses single characters at the start of lines:
 - ` + ` for points that support
 - ` - ` for points that oppose
-- ` ! ` for what deserves attention
-- ` * ` for what cannot give way
+- ` ! ` for cautions
+- ` * ` for fixed conditions nobody can change
 - ` ? ` for open questions
 - And a few more for specific needs
 

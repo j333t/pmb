@@ -98,12 +98,13 @@ Use for: Drawbacks, risks, reasons to avoid, evidence contradicting a hypothesis
 - Competitor already dominates this space
 ```
 ` ! ` Bang  
-Critical information. Usually caveats, warnings, or must-hold assumptions.  
-Use for: Deal-breakers, constraints, non-negotiable requirements, critical dependencies.
+A caution. Something to be careful about.  
+Use for: Warnings, risks, deadlines, assumptions that could be wrong.  
+For fixed conditions (laws, signed contracts, physical limits), use ` * `. All the keys: [SPEC.md](SPEC.md#the-keys).
 ```
 ! Must launch before Q4 or we miss the market window
 ! Assumes AWS pricing stays flat (high risk)
-! Regulatory approval required in EU
+! Only one person on the team knows how this works
 ```
 See [SPEC.md](SPEC.md) for complete syntax, guidelines, and examples.
 
@@ -113,19 +114,29 @@ PMB is small enough that one paste makes any model fluent in it. This is also th
 fastest way to start using it yourself — you never face a blank page, because the
 AI does the first pass and hands the notation back to you already filled in.
 
-- **[pmb.md](pmb.md)** — the entire spec in one file, under 2k tokens.
+- **[pmb.md](pmb.md)** — the entire spec in one file, about 2.4k tokens.
   Paste it into any chat, or point a model at `https://plusminusbang.com/pmb.md`.
 - **[prompts/](prompts/)** — three drop-in prompts:
   [read](prompts/reader.txt) PMB, [write](prompts/writer.txt) it,
   or [convert](prompts/converter.txt) a messy dump of thinking into it.
 - **[skills/pmb/](skills/pmb/)** — an agent skill for Claude and compatible tools.
   `npx skills add j333t/pmb`, then say "pmb this".
+  To get the latest version later: `npx skills update pmb`.
 - **[llms.txt](llms.txt)** — machine-readable index of all of the above.
 
-When PMB appears in rendered Markdown — GitHub, Notion, Slack, a chat window —
-put it in a fenced block tagged ` ```pmb `. Markdown treats ` + `, ` - ` and ` * ` as
-bullet markers and will otherwise flatten all three into identical dots. In plain
-text files, code comments, and on paper, write it bare.
+In plain text files, code comments, and on paper, write PMB as it is. Markdown
+(GitHub, Notion, chat windows) turns ` + `, ` - ` and ` * ` into identical bullets, so
+there you have three ways to write it:
+
+1. **Fenced block tagged `pmb`.** The safest, and what an AI should use by
+   default. Everything shows as typed.
+2. **Bullets with a backslash:** `- \- too expensive`. The page shows a bullet,
+   then the minus. Use it when you want a normal list with links and bold.
+   ` + `, ` - ` and ` * ` need the backslash; the other symbols don't.
+3. **Bullets without a backslash:** `- - too expensive`. Only for text people read
+   raw. On a rendered page the symbol disappears.
+
+Details: [SPEC.md](SPEC.md#markdown).
 
 ## Who is this for?
 ### Primary Users
@@ -142,6 +153,7 @@ text files, code comments, and on paper, write it bare.
 - Team collaboration: Making implicit debates explicit in shared documents
 - Teaching: Showing students how experts actually think through problems
 - Journalism: Tracking claims and counterclaims during investigation
+- Capturing experience: Writing down what you've learned the hard way, and when it applies ([example](examples/README.md#capturing-experience))
 
 See more advantages and use cases [here](WHY.md). 
 
@@ -150,7 +162,7 @@ See more advantages and use cases [here](WHY.md).
 
 
 ## Version
-Current: v1.2.2 — see [CHANGELOG.md](CHANGELOG.md).
+Current: v1.3.0 — see [CHANGELOG.md](CHANGELOG.md).
 The symbol set is closed as of 2026-08-09; see [DECISIONS.md](DECISIONS.md).
 
 ## License

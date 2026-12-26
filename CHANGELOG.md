@@ -12,6 +12,38 @@ nothing is deleted, including the arguments that lost.
 
 ---
 
+## [1.3.0] — 2026-12-26
+
+PMB can now be written as a bulleted list. No change to the symbols or to what
+they mean.
+
+```pmb
+PMB can now be written as a bulleted list. Symbols unchanged.
++ `- \- too expensive` shows a bullet and a minus on a rendered page
++ `- - too expensive` works for text people read raw
++ A fenced block still works, and is still the default for AI
+- A few unfenced documents may now read differently
+  ! Only where a bullet is followed by a second symbol
+```
+
+### Added
+
+- **Three ways to write PMB where Markdown is rendered:** a fenced block,
+  bullets with a backslash, or bullets without one. A fenced block used to be
+  required. (D8)
+- **A rule for reading bulleted PMB.** If any line has a bullet and then a symbol,
+  the whole text is bulleted, so plain facts are not misread as cons. (D8)
+- **One definition for each symbol,** in a table at the top of `SPEC.md`, with the
+  same words in `pmb.md`, the skill, the prompts and the Internet-Draft. ` ! ` is
+  a caution; earlier wording made it sound like "something that might change".
+- An example of capturing experience, in [examples/](examples/README.md#capturing-experience).
+- How to update the skill, in [skills/](skills/README.md#updating).
+
+### Fixed
+
+- **`README.md` still gave ` ! ` the job of ` * `.** It listed deal-breakers and
+  non-negotiable requirements, which have belonged to ` * ` since 1.1.
+
 ## [1.2.2] — 2026-09-07
 
 Adds an optional legend line, so a PMB block carries its own key. No change to

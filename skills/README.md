@@ -29,6 +29,16 @@ curl -o .claude/skills/pmb/SKILL.md https://plusminusbang.com/skills/pmb/SKILL.m
 
 Then say "pmb this", or just ask for a decision — the skill triggers on its own.
 
+## Updating
+
+If you installed with `npx skills add`:
+
+```sh
+npx skills update pmb
+```
+
+If you installed by hand, run the same `curl` command again.
+
 ## Claude.ai
 
 Settings → Capabilities → Skills → upload `SKILL.md`.

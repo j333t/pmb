@@ -12,13 +12,13 @@ line marks what kind of thought it is. Indentation marks what it responds to.
 
 | Sym | Name | Means |
 |-----|------|-------|
-| ` + ` | Pro | Supports. Benefit, advantage, evidence for. |
-| ` - ` | Con | Opposes. Drawback, risk, evidence against. |
-| ` ! ` | Attention | Note this. Worth keeping in view — but it can give way. |
-| ` * ` | Hard | Cannot give way. Rules, laws, regulations, contract terms, physical limits. |
-| ` ? ` | Question | Genuine unknown. Needs research — not a soft opinion. |
-| ` ~ ` | Flux | Unvalidated. Uncertainty not yet resolvable into ` + - ! `. |
-| none | Neutral | Fact, context, observation. No valence. |
+| ` + ` | Pro | A point in favour. |
+| ` - ` | Con | A point against. |
+| ` ! ` | Attention | A caution. Something to be careful about: a risk, a deadline, an assumption that could be wrong. |
+| ` * ` | Hard | A fixed condition. Nobody in the discussion can change it: a law, a signed contract, a physical limit. |
+| ` ? ` | Question | Something you don't know and need to find out. |
+| ` ~ ` | Flux | A doubt or a hunch you can't confirm or explain yet. |
+| none | Neutral | A plain fact or context. Neither for nor against. |
 
 ` + - ! ` cover about 90% of use.
 
@@ -66,11 +66,14 @@ weighted line — it is text.
   without one. Their emphasis may become ` !! `; their vagueness may not become
   precision.
 
-**Choosing between ` ! ` and ` * `:** ask whether arguing could change it. A
-deadline that could be renegotiated, a budget that could stretch, a risk worth
-holding in mind — ` ! `. A regulation, a signed clause, a licence, a physical
-limit — ` * `. Never use ` * ` for something merely important; that is what
-` ! ` is for.
+Choosing between close ones:
+
+- **` - ` or ` ! `?** A con counts against the option. A caution doesn't; it warns you
+  about something.
+- **` ! ` or ` * `?** If nobody in the discussion can change it, use ` * `. For
+  everything else you need to be careful about, use ` ! `. If unsure, use ` ! `.
+- **` ? ` or ` ~ `?** If you can write the question, use ` ? `. If you only have a
+  feeling, use ` ~ `.
 
 ## Grammar
 
@@ -93,9 +96,32 @@ limit — ` * `. Never use ` * ` for something merely important; that is what
 - Symbols are semantic, not evaluative. Never tally ` + ` against ` - ` to
   reach a verdict. A single ` * ` can end a decision on its own.
 
-**Always emit PMB inside a fenced block tagged `pmb`.** Markdown treats ` + `,
-` - ` and ` * ` as bullet markers and will erase the distinction on render.
-Bare PMB is correct only in plain text files, code comments, and on paper.
+### In Markdown
+
+Markdown turns ` + `, ` - ` and ` * ` into identical bullets. Plain text files, code
+comments and paper need nothing special. Elsewhere, use one of these:
+
+1. **Fenced block tagged `pmb`.** The safest, and what an AI should use by
+   default. Everything shows as typed.
+2. **Bullets with a backslash:** `- \- too expensive`. The page shows a bullet,
+   then the minus. Use it when you want a normal list with links and bold.
+   ` + `, ` - ` and ` * ` need the backslash; the other symbols don't.
+3. **Bullets without a backslash:** `- - too expensive`. Only for text people read
+   raw. On a rendered page the symbol disappears.
+
+```
+- \+ Halves setup time
+- \- Costs more to run
+  - ! Price goes up in April
+- We have 12 people
+```
+
+**Reading bullets.** If every line that starts with a symbol starts with the
+same bullet (` - ` or ` * `), and any of them has a second symbol after it, the
+whole text is bulleted. Drop the bullet from every line, and the backslash if
+there is one. Then read it as normal PMB. So `- - x` is a con, `- we have 12
+people` is a neutral line, and `-- x` is still a stronger con. A fenced block
+tagged `pmb` is never bulleted; read it as typed.
 
 ## Example
 
@@ -121,8 +147,7 @@ Open the second location? [2026-03-04]
 Decision: hold three months, look for something smaller.
 ```
 
-` ! ` marks what deserves attention and could still move. ` * ` marks what will
-not move no matter what anyone decides.
+` ! ` marks the cautions. ` * ` marks the fixed conditions.
 
 ---
 
@@ -133,6 +158,7 @@ not move no matter what anyone decides.
 When the user's files or messages contain PMB, parse it as reasoning structure.
 Preserve it exactly in edits — never flatten it into prose or plain bullets, and
 never re-order it to look tidier. Indentation and symbol choice are content.
+If it is written as a bulleted list, keep it as one.
 
 A leading `legend:` line and `spec:` line are metadata. Skip them — they are a
 key for the reader, not claims about the question, and they carry no weight.
@@ -140,7 +166,8 @@ key for the reader, not claims about the question, and they carry no weight.
 ### Write
 
 When asked for a decision, a tradeoff, or your own reasoning, emit a ```pmb
-block, opened with the legend and spec lines above.
+block, opened with the legend and spec lines above. If the user wants a normal
+list instead, use bullets with a backslash.
 
 - Deal-breakers first. Readers scan down and stop.
 - One thought per line. Be specific: "cuts cost 30% ($45k/yr)", not "saves money".

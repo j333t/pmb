@@ -1,4 +1,4 @@
-# PlusMinusBang (PMB) v1.2.2
+# PlusMinusBang (PMB) v1.3.0
 
 A notation for structuring reasoning in plain text. A symbol at the start of a
 line marks what kind of thought it is. Indentation marks what it responds to.
@@ -9,19 +9,22 @@ Public domain (CC0). Canonical: https://plusminusbang.com/pmb.md
 
 | Sym | Name | Means |
 |-----|------|-------|
-| ` + ` | Pro | Benefit, advantage, evidence for. |
-| ` - ` | Con | Drawback, risk, evidence against. |
-| ` ! ` | Attention | Worth keeping in view — but it can give way. |
-| ` * ` | Hard | Cannot give way. Rules, laws, contract terms, physical limits. |
-| ` ? ` | Question | Genuine unknown. Needs research — not a soft opinion. |
-| ` ~ ` | Flux | Unvalidated. Uncertainty you can't yet resolve into ` + - ! `. |
-| none | Neutral | Fact, context, observation. No valence. |
+| ` + ` | Pro | A point in favour. |
+| ` - ` | Con | A point against. |
+| ` ! ` | Attention | A caution. Something to be careful about: a risk, a deadline, an assumption that could be wrong. |
+| ` * ` | Hard | A fixed condition. Nobody in the discussion can change it: a law, a signed contract, a physical limit. |
+| ` ? ` | Question | Something you don't know and need to find out. |
+| ` ~ ` | Flux | A doubt or a hunch you can't confirm or explain yet. |
+| none | Neutral | A plain fact or context. Neither for nor against. |
 
 ` + - ! ` cover about 90% of use. Start there.
 
-**` ! ` or ` * `?** Can it give way? A deadline, a budget, a worry you should hold
-in mind — ` ! `. A regulation, a signed clause, a licence you cannot trade
-without — ` * `. If arguing could change it, it's ` ! `.
+- **` - ` or ` ! `?** A con counts against the option. A caution doesn't; it warns you
+  about something.
+- **` ! ` or ` * `?** If nobody in the discussion can change it, use ` * `. For
+  everything else you need to be careful about, use ` ! `. If unsure, use ` ! `.
+- **` ? ` or ` ~ `?** If you can write the question, use ` ? `. If you only have a
+  feeling, use ` ~ `.
 
 ## Legend
 
@@ -131,14 +134,40 @@ Open the second location? [2026-03-04]
 Decision: hold three months, look for something smaller.
 ```
 
-` ! ` marks what deserves attention and could still move — runway, hours, the
-landlord. ` * ` marks what will not move no matter what anyone decides.
+` ! ` marks the cautions — runway, hours, the landlord. ` * ` marks the fixed
+conditions — the lease and the licence.
+
+## In Markdown
+
+Plain text, code comments and paper need nothing special. Markdown turns ` + `,
+` - ` and ` * ` into identical bullets, so there, use one of these:
+
+1. **Fenced block tagged `pmb`.** The safest, and what an AI should use by
+   default. Everything shows as typed.
+2. **Bullets with a backslash:** `- \- too expensive`. The page shows a bullet,
+   then the minus. Use it when you want a normal list with links and bold.
+   ` + `, ` - ` and ` * ` need the backslash; the other symbols don't.
+3. **Bullets without a backslash:** `- - too expensive`. Only for text people read
+   raw. On a rendered page the symbol disappears.
+
+```
+- \+ Halves setup time
+- \- Costs more to run
+  - ! Price goes up in April
+- We have 12 people
+```
+
+**Reading bullets.** If every line that starts with a symbol starts with the
+same bullet (` - ` or ` * `), and any of them has a second symbol after it, the
+whole text is bulleted. Drop the bullet from every line, and the backslash if
+there is one. Then read it as normal PMB. So `- - x` is a con, `- we have 12
+people` is a neutral line, and `-- x` is still a stronger con. A fenced block
+tagged `pmb` is never bulleted; read it as typed.
 
 ## For machines
 
-- **Emit PMB inside a fenced block tagged `pmb`.** Markdown renders ` + `, ` - `
-  and ` * ` as identical bullets, erasing the distinction. Bare PMB is correct
-  anywhere Markdown isn't rendered — plain text, code comments, paper.
+- **Emit PMB inside a fenced block tagged `pmb` by default.** If the user wants a
+  normal list, use bullets with a backslash. See [In Markdown](#in-markdown).
 - **Report what was written.** ` !! ` is not `0.66`; give `intensity: 2` or
   `weight: 0.9` and leave the other absent. Unweighted is unweighted, not `0.5`.
   Never overwrite a stated weight from a node's children, parent or siblings,

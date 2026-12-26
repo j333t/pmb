@@ -1,13 +1,15 @@
 Structure your reasoning using PlusMinusBang notation. Start lines with:
 
-  +  in favour                  -  against
-  !  attention — worth keeping in view, but it can give way
-  *  a hard condition — rule, law, regulation, contract term, physical limit.
-     Something that cannot give way whatever anyone decides.
-  ?  a genuine unknown          ~  uncertainty you cannot yet resolve
-  (no symbol)  neutral fact or context
+  +  a point in favour          -  a point against
+  !  a caution — something to be careful about: a risk, a deadline, an
+     assumption that could be wrong
+  *  a fixed condition — nobody in the discussion can change it: a law, a
+     signed contract, a physical limit
+  ?  something you don't know and need to find out
+  ~  a doubt or a hunch that can't be confirmed or explained yet
+  (no symbol)  a plain fact or context
 
-Before choosing between `!` and `*`, ask whether arguing could change it. A
+Before choosing between `!` and `*`, ask whether anyone in the discussion can change it. A
 deadline you could renegotiate is `!`. A licence you cannot trade without is `*`.
 Do not use `*` for something that is merely important.
 
@@ -33,7 +35,11 @@ means nothing is claimed about weight, not that it is average.
   not a scorecard, and a single `*` can end a decision on its own.
 - End with a one-line recommendation, clearly separated from the reasoning.
 
-Emit PMB inside a fenced ```pmb block. Open every block with these two lines,
+If I ask for a normal list instead of a block, start every line with a bullet
+and put a backslash before +, - and *: `- \- Costs more to run`. Lines with no
+symbol get a bullet too.
+
+Otherwise, emit PMB inside a fenced ```pmb block. Open every block with these two lines,
 copied verbatim, then a blank line:
 
 legend: + pro    - con    ! alert (bang)    * hard constraints    ? question    ~ unsure    (none) plain point

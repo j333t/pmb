@@ -87,6 +87,15 @@ Kept on the record, because it was the strongest argument on the other side.
 If degree is ever wanted, it belongs to every symbol at once. See D2.
 ```
 
+### Clarified 2026-12-26 — ` ! ` is a caution
+
+```pmb
+`!` means "be careful about this". Whether it can change is only the test
+that separates it from `*`. It is not what `!` means.
+- Wording like "it can give way" had turned the test into the definition
+* The definitions now live in one table: SPEC.md, "The keys"
+```
+
 ---
 
 ## D2 — Should repeated symbols mean intensity?
@@ -502,6 +511,54 @@ spec: plusminusbang.com/pmb.md#symbols
 
 ---
 
+## D8 — Can PMB be written as a bulleted list?
+
+**CLOSED 2026-12-26 · yes, with or without a backslash**
+
+### Decision
+
+```pmb
+Three ways to write PMB where Markdown is rendered:
+1. A fenced block tagged `pmb`
+2. Bullets with a backslash: `- \- too expensive`
+3. Bullets without one, for text read raw: `- - too expensive`
+
+If every line that starts with a symbol starts with the same bullet
+(`-` or `*`), and any of them has a second symbol after it, the whole
+text is bulleted. Drop the bullet, and any backslash, from every line.
+* A fenced block tagged `pmb` is never bulleted. It reads as typed.
+```
+
+### Why
+
+```pmb
++ People already write lists this way, so a required fence was one more
+  thing to remember
++ `- - x` and `-- x` stay different: a bullet with a con, and a stronger con
+- `- - x` loses its minus on a rendered page
+  ! Markdown reads the second dash as a bullet inside the bullet
+  + The backslash fixes that. Checked on GitHub, 2026-12-26.
+  ? Do Slack and Notion hide the backslash too
+- `- we have 12 people` looks like a con when read alone
+  + So the rule looks at the whole text, not one line
+- A normal PMB text could contain one line like `- ? why`
+  + Its other lines will usually start with `+` or `!`, and then it is
+    not bulleted. That is why the bullet must be the same on every line.
+```
+
+### What was rejected
+
+```pmb
+- Keep the fence as the only way (the rule since 1.2)
+  - Links and bold don't work inside a fence
+- Decide line by line
+  - Every plain fact in a bulleted list would become a con
+- Allow ` + ` as the bullet
+  - `+ - possibly` already reads as a pro. Nobody asked for it.
+```
+
+---
+
 ## Closed
 
 - **D1** — ` * ` is a hard condition; ` ! ` is attention · 2026-08-09
@@ -512,3 +569,4 @@ spec: plusminusbang.com/pmb.md#symbols
 - **D5** — indents compare by longest common prefix · 2026-08-09
 - **D6** — subtrees aggregate by magnitude, never by sign · 2026-08-09
 - **D7** — a block may carry its own legend, optional, no new grammar · 2026-09-07
+- **D8** — PMB may be written as a bulleted list · 2026-12-26

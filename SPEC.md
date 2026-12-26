@@ -1,8 +1,11 @@
 # PlusMinusBang Specification
 
-**Version:** 1.2.2  
-**Last Updated:** 2026-09-07
+**Version:** 1.3.0  
+**Last Updated:** 2026-12-26
 
+> **1.3.0 allows PMB as a bulleted list** — no change to the symbols or to what
+> they mean.
+>
 > **1.2.2 adds the optional legend line** — no change to the symbols, the
 > grammar, or what they mean.
 >
@@ -23,6 +26,31 @@ PMB is like HTML for thinking – it structures your reasoning so your future se
 
 
 
+
+## The keys
+
+This table is the definition of each symbol. Everything below it is explanation.
+
+| Symbol | Name | Means |
+|---|---|---|
+| ` + ` | Pro | A point in favour. |
+| ` - ` | Con | A point against. |
+| ` ! ` | Attention | A caution. Something to be careful about: a risk, a deadline, an assumption that could be wrong. |
+| ` * ` | Hard | A fixed condition. Nobody in the discussion can change it: a law, a signed contract, a physical limit. |
+| ` ? ` | Question | Something you don't know and need to find out. |
+| ` ~ ` | Flux | A doubt or a hunch you can't confirm or explain yet. |
+| (none) | Neutral | A plain fact or context. Neither for nor against. |
+
+Telling the close ones apart:
+
+- **` - ` or ` ! `?** A con counts against the option. A caution doesn't; it warns you
+  about something.
+- **` ! ` or ` * `?** If nobody in the discussion can change it, use ` * `. For
+  everything else you need to be careful about, use ` ! `. If unsure, use ` ! `.
+- **` ? ` or ` ~ `?** If you can write the question, use ` ? `. If you only have a
+  feeling, use ` ~ `.
+
+---
 
 ## Core Syntax
 
@@ -51,8 +79,8 @@ Points against something. Arguments opposing.
 ```
 
 #### ` ! ` Bang
-Attention. Things to keep in view — warnings, risks, must-hold assumptions.  
-**Use for:** What you'd regret overlooking. Deadlines, exposure, fragile assumptions, anything that deserves a second look.
+A caution. Something to be careful about.  
+**Use for:** Warnings, risks, deadlines, assumptions that could be wrong.
 
 **Examples:**
 ```
@@ -61,11 +89,11 @@ Attention. Things to keep in view — warnings, risks, must-hold assumptions.
 ! Only two people know how this deploys
 ```
 
-` ! ` is for things that matter but could still move — a deadline you might renegotiate, a budget you might stretch, a risk you might mitigate. For things that cannot move at all, see [` * ` Hard conditions](#-hard-conditions).
+A caution is not a con. It doesn't count against the option; it warns you about something. For conditions nobody can change, see [` * ` Hard conditions](#-hard-conditions).
 
 #### ` ? ` Question
-Open questions, gaps in knowledge, things to research.  
-**Use for:** Unknowns, uncertainties requiring investigation, hypotheses to test.
+Something you don't know and need to find out.  
+**Use for:** Open questions, gaps in knowledge, things to research or test.
 
 **Examples:**
 ```
@@ -77,7 +105,7 @@ Open questions, gaps in knowledge, things to research.
 >You will naturally feel like completing the sentence with one more ` ? `, but that is left upto you to use it. I prefer using it for grammar's sake. 
 
 #### `(no symbol)` Neutral
-Observations, facts, context, or general information.  
+A plain fact or context. Neither for nor against.  
 **Use for:** Background, definitions, statements without clear valence.
 
 **Examples:**
@@ -118,7 +146,7 @@ grammar. Nothing about parsing changes, and no parser needs a new rule.
 These symbols are optional. Use only when the essential symbols don't capture your intent.
 
 #### ` * ` Hard conditions
-Things that cannot give way, whatever anyone decides.  
+A fixed condition. Nobody in the discussion can change it.  
 **Use for:** Rules, laws, regulations, contract terms, licences, physical limits — the fine print.
 
 **Examples:**
@@ -131,18 +159,18 @@ Things that cannot give way, whatever anyone decides.
 
 **Rationale:** Everyone already reads ` * ` as "terms and conditions apply". Borrowing that reflex costs nothing to teach, and hard conditions are exactly what fine print is.
 
-**` ! ` or ` * `?** Ask whether arguing could change it.
+**` ! ` or ` * `?** Ask whether anyone in the discussion can change it.
 
-| | Can it give way? | |
+| | Can anyone here change it? | |
 |---|---|---|
-| ` ! ` | Yes — with negotiation, budget, or effort | `! Client wants it by Friday` |
-| ` * ` | No — not by any decision of yours | `* Contract says 30 days' notice` |
+| ` * ` | No | `* Contract says 30 days' notice` |
+| ` ! ` | Yes, or you're not sure | `! Client wants it by Friday` |
 
-If you're unsure, use ` ! `. Reserving ` * ` for the genuinely immovable is what makes it worth scanning for.
+Use ` * ` only for conditions that are really fixed, so readers can trust it.
 
 #### ` ~ ` Flux
-Unvalidated ideas, uncertainty, ambivalence, drafts.  
-**Use for:** Pre-reasoning thoughts, moral dilemmas, probabilistic fog, brainstorming before you've decided if something is pro/con.
+A doubt or a hunch you can't confirm or explain yet.  
+**Use for:** Gut feelings, mixed feelings, moral dilemmas, ideas you can't yet call a pro or a con.
 
 **Examples:**
 ```
@@ -254,11 +282,34 @@ Use as per your preference. Consistency recommended for easier reading.
 **Dates**  
 ISO 8601 format recommended `YYYY-MM-DD`
 
-**Markdown**  
-Emit PMB inside a fenced block tagged `pmb`. Markdown renders ` + `, ` - ` and
-` * ` as identical bullets, erasing the distinction the notation depends on.
-Bare PMB is correct only where Markdown isn't rendered — plain text, code
-comments, paper.
+### Markdown
+
+Plain text, code comments and paper need nothing special. Markdown turns ` + `,
+` - ` and ` * ` into identical bullets, so there, use one of these:
+
+1. **Fenced block tagged `pmb`.** The safest, and what an AI should use by
+   default. Everything shows as typed.
+2. **Bullets with a backslash:** `- \- too expensive`. The page shows a bullet,
+   then the minus. Use it when you want a normal list with links and bold.
+   ` + `, ` - ` and ` * ` need the backslash; the other symbols don't.
+3. **Bullets without a backslash:** `- - too expensive`. Only for text people read
+   raw. On a rendered page the symbol disappears.
+
+```
+- \+ Halves setup time
+- \- Costs more to run
+  - ! Price goes up in April
+- We have 12 people
+```
+
+**Reading bullets.** If every line that starts with a symbol starts with the
+same bullet (` - ` or ` * `), and any of them has a second symbol after it, the
+whole text is bulleted. Drop the bullet from every line, and the backslash if
+there is one. Then read it as normal PMB. So `- - x` is a con, `- we have 12
+people` is a neutral line, and `-- x` is still a stronger con. A fenced block
+tagged `pmb` is never bulleted; read it as typed.
+
+Reasoning: [DECISIONS.md](DECISIONS.md) D8.
 
 ---
 
@@ -303,7 +354,7 @@ Think of nesting as a conversation with yourself. When you write a point and imm
 
 - ` + ` nested under ` - ` (mitigating factor for a risk)
 - ` - ` nested under ` + ` (limitation of a benefit)
-- ` ! ` nested under anything (something to keep in view)
+- ` ! ` nested under anything (a caution about it)
 - ` ? ` nested under ` ! ` (questioning an assumption)
 - ` ? ` nested under ` * ` (is that condition really fixed?)
 
@@ -395,7 +446,7 @@ Mark recurring lessons or patterns with `[EXP]` (experience) so they are easier 
 
 - **Start with ` + ` ` - ` ` ! `** - These cover 90% of use cases
 - **Add ` ? ` when you have genuine unknowns** - Don't use it as a softer way to state opinions
-- **Reserve ` * ` for the genuinely immovable** - Rules, laws, contract terms. If arguing could change it, it's ` ! `
+- **Use ` * ` only for fixed conditions** - Rules, laws, contract terms. If anyone in the discussion can change it, it isn't ` * `
 - **Use ` ~ ` sparingly** - For genuine uncertainty, not just "I haven't decided yet"
 
 ### Avoiding Common Pitfalls

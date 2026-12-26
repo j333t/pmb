@@ -2,14 +2,16 @@ PlusMinusBang (PMB) is a plain-text reasoning notation. When a line starts with
 one of these symbols followed by a space, read it as:
 
   +  a point in favour          -  a point against
-  !  attention — note this, but it can give way
-  *  a hard condition — a rule, law, regulation or contract term that cannot
-     give way, whatever anyone decides
-  ?  a genuine open question    ~  unvalidated uncertainty
-  (no symbol)  neutral fact or context
+  !  a caution — something to be careful about: a risk, a deadline, an
+     assumption that could be wrong
+  *  a fixed condition — nobody in the discussion can change it: a law, a
+     signed contract, a physical limit
+  ?  something the author doesn't know and needs to find out
+  ~  a doubt or a hunch that can't be confirmed or explained yet
+  (no symbol)  a plain fact or context
 
-The difference between `!` and `*` is whether arguing could change it. A
-deadline someone could move is `!`. A regulation is `*`.
+The difference between `!` and `*` is whether anyone in the discussion can
+change it. A deadline someone could move is `!`. A regulation is `*`.
 
 Intensity and weight, both optional:
   A repeated symbol means "more so", up to three: `!` `!!` `!!!`
@@ -31,6 +33,14 @@ The symbol counts only as the first non-whitespace character of a line, and the
 symbol token — including any repeats or weight — must be followed by a space.
 "2 + 2", "-5%", "-0.5% margin" and "!!0.9 x" are all ordinary text — the last
 because a weighted line carries exactly one symbol.
+
+PMB may also be written as a bulleted list: `- - too expensive`, or
+`- \- too expensive` with a backslash so Markdown shows the minus. If every line
+that starts with a symbol starts with the same bullet (`-` or `*`), and any of
+them has a second symbol after it, the whole text is bulleted. Drop the bullet
+from every line, and the backslash if there is one, then read it as above. So
+`- - x` is a con, `- we have 12 people` is a neutral line, and `-- x` is a
+stronger con. A fenced block tagged `pmb` is never bulleted; read it as typed.
 
 Indentation means "responds to the line above" — a `-` under a `+` is a
 limitation of it, a `+` under a `-` is a mitigation, a `?` under a `*`

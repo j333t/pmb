@@ -8,7 +8,7 @@
 ## Spec
 
 - [pmb.md](https://plusminusbang.com/pmb.md): The complete normative spec in one
-  file, about 1.7k tokens. Read this one file to become fluent.
+  file, about 2.4k tokens. Read this one file to become fluent.
 
 ## Prompts
 
